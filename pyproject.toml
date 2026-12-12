@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fasterserve"
+version = "0.1.0"
+description = "A compact LLM inference engine: continuous batching, paged KV cache, fused Triton kernels, FP8 weights and speculative decoding."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Adarsh Danda" }]
+license = { text = "MIT" }
+dependencies = [
+    "torch>=2.4",
+    "triton>=3.0; platform_system == 'Linux'",
+    "safetensors",
+    "huggingface_hub",
+    "transformers>=4.43",
+    "tqdm",
+]
+
+[project.optional-dependencies]
+bench = ["datasets"]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+include = ["fasterserve*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
